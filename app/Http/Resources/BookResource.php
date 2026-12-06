@@ -17,11 +17,15 @@ class BookResource extends JsonResource
             'title' => $this->title,
             'author' => $this->author,
             'is_available' => $this->is_available,
+            'file_path' => $this->file_path,
+            'file_url' => $this->file_path
+                ? asset('storage/' . $this->file_path)
+                : null,
             'member' => $this->whenLoaded('member', function () {
-                return [
+                return $this->member ? [
                     'id' => $this->member->id,
                     'name' => $this->member->name,
-                ];
+                ] : null;
             }),
         ];
     }
